@@ -1,6 +1,12 @@
 # Daymark
 
-A personal weekly planner with a separate countdown for each task. Open a day to add tasks, or use the calendar button to set a due date, priority and notes.
+[Open Daymark](https://ayush-raj-1.github.io/daymark/)
+
+Plan your week, run a countdown beside each task and restore earlier versions from your activity history.
+
+![Daymark demo showing how to add a task, start a timer, mark the task complete and review its history](./daymark-demo.gif)
+
+*Demo with sample tasks. The countdown is sped up.*
 
 ## Run locally
 
