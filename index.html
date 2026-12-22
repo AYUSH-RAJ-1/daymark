@@ -4,6 +4,7 @@
 @media(max-width:820px){body{display:block}aside{width:100%;min-height:0;padding:14px 4vw 4px;display:block}b.brand{margin:0 0 12px;font-size:20px}nav{display:flex;overflow:auto}nav button{width:auto;white-space:nowrap;gap:6px}aside small,#space,nav span{display:none}aside>button{position:absolute;right:4%;top:12px;width:auto}main{width:100%;padding:17px 4vw}#hero{padding:20px}h1{font-size:29px}#hero svg{width:130%;left:-24%}#search{width:115px}header{margin-bottom:15px}#week{margin:13px 0}#quick{gap:0}#quick button{padding:10px}article{gap:2px!important}#bar{gap:2px}#sort{max-width:106px}}
 .timer{color:#315dec;background:#eff4ff;font-size:13px;gap:5px;padding:7px 10px;font-variant-numeric:tabular-nums;white-space:nowrap}.timer svg{width:16px;height:16px}.timer.red:has(span){color:#ae332b;background:#fff0ec}#timerName{overflow-wrap:anywhere}#timeRead{display:block;text-align:center;font:600 48px system-ui;font-variant-numeric:tabular-nums;margin:18px 0;color:#315dec}#setup button{background:#eef3ff;flex:1}#timerForm .row{flex-wrap:wrap}article .title{min-width:0;overflow-wrap:anywhere}@media(max-width:500px){.timer{padding:7px 5px;font-size:12px}article button.title{font-size:14px;padding:7px}} </style>
 <link rel="stylesheet" href="customize.css">
+<div id="walkScene" aria-hidden="true" hidden><div class="walkLandscape"></div><div class="nightTint"></div><div class="skyStars"></div><div class="walkHaze"></div><div class="wander"><div class="penguinShadow"></div><div class="penguinWaddle"><img src="penguin.png" alt=""></div></div></div>
 <aside><b class=brand><svg style="width:34px;height:34px" viewBox="0 0 36 36"><rect width="36" height="36" rx="11" fill="#315dec"/><path d="M6 18l8 8 15-17M16 13l4-4" fill="none" stroke="white" stroke-width="3.6" stroke-linecap="round"/></svg>Daymark</b><nav id=nav></nav><div id=space></div><small>Saved in this browser</small><button onclick="backup.showModal()" id=back aria-label="Backups" title="Backups">Backups</button></aside>
 <main><header><strong id=month></strong><button onclick="go(today())">Today</button><input type=search id=search placeholder="Search tasks" class=push aria-label="Search tasks">
 <div id="tools">
@@ -17,6 +18,9 @@
 <dialog id="appearance" aria-labelledby="lookTitle">
   <div class="row panelHead"><h2 id="lookTitle">Appearance</h2><button class="push" data-close>Done</button></div>
   <label class="quoteChoice"><input id="showQuote" type="checkbox"> Show a daily quote below tasks</label>
+  <h3>Full background</h3>
+  <label class="quoteChoice"><input id="walkEnabled" type="checkbox"> Penguin mountain walk</label>
+  <div class="walkOptions"><div class="walkToggle" role="group" aria-label="Mountain walk time"><button type="button" id="walkDay">☀ Day</button><button type="button" id="walkNight">☾ Night</button></div><label class="quoteChoice"><input id="walkMotion" type="checkbox"> Animate the walk</label></div>
   <h3>Theme</h3>
   <div id="themes" class="options"></div>
   <div class="row"><h3>Wallpaper</h3><button class="push" id="defaults">Reset to default</button></div>
@@ -158,4 +162,5 @@ function load(){events=read();render()}window.addEventListener('storage',load);l
 </script>
 <script src="scenes.js"></script>
 <script src="customize.js"></script>
+<script src="walk.js"></script>
 </html>
